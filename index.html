@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>池州一中 · 自由飞行</title>
+<style>
+:root{color-scheme:dark;--ink:#f6f3dd;--soft:#c7d3cb;--gold:#e6c78b;--glass:#10231fe8;--edge:#dfedda41;--shadow:0 12px 42px #0c181b79}
+*{box-sizing:border-box}body{margin:0;background:#172b30;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}h1,h2,p{margin:0}button{font:inherit;color:var(--ink);background:#182e29;border:1px solid var(--edge);cursor:pointer;border-radius:6px;padding:9px 13px;touch-action:manipulation}button:hover{background:#2f4d48}button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}[hidden]{display:none!important}.mono{font-family:ui-monospace,monospace;font-weight:650;letter-spacing:.17em;font-size:10px}.grain{background-image:linear-gradient(120deg,#a7a6820a,transparent 70%)}
+#stage,#hud,#modal-host{position:fixed;inset:0}#stage canvas{width:100%;height:100%;display:block;touch-action:none}#hud,#modal-host{pointer-events:none}#hud button,#modal-host button,#modal-host .panel{pointer-events:auto}.shade{position:absolute;inset:0;background:linear-gradient(180deg,#101d2094,transparent 22%,transparent 74%,#101d2091);pointer-events:none}
+.top{position:absolute;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;inset:19px 22px auto}.brand{display:flex;gap:11px;align-items:center;text-shadow:0 2px 6px #000b}.brand svg{width:35px;height:35px;color:var(--gold);flex:none;filter:drop-shadow(0 1px 3px #061318bf)}.brand strong{display:block;font-size:17px;letter-spacing:.065em}.brand small{display:block;color:#f1dfac;font-size:9px;letter-spacing:.13em}.top-menu{display:flex;gap:6px}.top-menu button{padding:5px 9px;background:#162b26ce;font-size:12px;min-height:35px}.top-menu button:hover{background:#2e5148}.compass{position:absolute;left:50%;top:21px;transform:translateX(-50%);width:clamp(175px,27vw,330px);text-align:center;font-variant-numeric:tabular-nums;text-shadow:0 2px 4px #000c}.ticks{height:10px;background:repeating-linear-gradient(90deg,transparent 0% 5.6%,#f3ebcfb9 5.6% 6.1%,transparent 6.1% 7.692%);mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent)}#heading{font-weight:670;font-size:13px;letter-spacing:.08em;line-height:1.3}.compass::after{content:"";width:0;height:0;border:4px solid transparent;border-top:0;border-bottom-color:#f2d18a;display:block;position:absolute;left:calc(50% - 4px);top:11px}
+.bottom{position:absolute;inset:auto 22px 18px;display:flex;justify-content:space-between;align-items:end;gap:9px}.where{text-shadow:0 2px 6px #000;padding:6px 0;max-width:min(56vw,470px)}.where .mono{color:#f8d994;margin-bottom:5px}.where strong{display:block;font-size:clamp(19px,2.15vw,32px);font-family:"Songti SC","Noto Serif SC",serif;line-height:1.15}.where span{display:inline-block;margin-top:7px;font-size:12px;color:#e5eddb}.hints{color:#eceddf;font-size:11px;white-space:normal;text-align:right;text-shadow:0 1px 4px #000;line-height:1.8}.hints kbd{box-shadow:0 1px 2px #0003}
+kbd{font:650 11px ui-monospace,monospace;background:#ffffff15;border:1px solid #ffffff4d;border-radius:4px;padding:2px 5px;color:#fff4d9;white-space:nowrap}#toast{position:absolute;left:50%;bottom:105px;transform:translateX(-50%);background:#182d26e8;border:1px solid var(--edge);border-radius:6px;text-align:center;padding:8px 12px;box-shadow:var(--shadow);max-width:81vw;min-width:105px}#cross{position:absolute;top:50%;left:50%;width:4px;height:4px;border-radius:50%;background:#fffce2b5;box-shadow:0 0 0 1px #263b33a8}
+#modal-host{display:grid;place-items:center;padding:19px}.backdrop{position:absolute;inset:0;background:linear-gradient(104deg,#0c1b20ad,#0d1b1e38 72%);backdrop-filter:blur(3px)}.panel{position:relative;background:var(--glass);box-shadow:var(--shadow);border:1px solid var(--edge);border-radius:11px;padding:26px;width:min(505px,100%);max-height:96vh;overflow:auto}.panel .eyebrow{color:var(--gold);margin-bottom:9px}.panel h1,.panel h2{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(26px,4.7vw,50px);line-height:1.03;letter-spacing:-.035em}.panel p{color:var(--soft);margin:13px 0 12px;font-size:13px}.panel .small{font-size:11px;color:#b9cbbf}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:13px}.button-primary{color:#182b25;background:#e3c58b;border-color:#fce6b0;font-weight:750}.button-primary:hover{background:#f5d99e}button:disabled{opacity:.52;cursor:wait}.keys{border-top:1px solid var(--edge);padding-top:13px;margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:11px;color:#d9e1d2}.keys div{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.controls-touch{display:none}
+#map-panel{width:min(862px,100%);padding:19px 21px}#map-panel h2{font-size:29px}#map-panel .eyebrow{margin-bottom:5px}.mapgrid{display:grid;grid-template-columns:1.17fr 1fr;gap:16px;margin-top:12px}.mapviz{position:relative;background:#b6b9a8;border-radius:7px;overflow:hidden;min-height:244px;aspect-ratio:.94}.mapviz img{height:100%;width:100%;object-fit:fill;display:block}.mapviz .pin{position:absolute;transform:translate(-50%,-50%);min-width:25px;min-height:25px;display:grid;place-items:center;line-height:1;padding:3px;background:#233f35;color:#f7dda3;font-size:9px;border-radius:50%;border-color:#f5e7be;box-shadow:0 2px 4px #1830256f}.mapviz .pin:hover,.mapviz .pin[aria-pressed=true]{color:#24372e;background:#f5d597}.me{position:absolute;transform:translate(-50%,-50%);border-radius:50%;width:10px;height:10px;border:2px solid #fffeea;background:#fe7964;pointer-events:none;box-shadow:0 1px 4px #0008}.mapnav{display:grid;gap:5px}.mapnav button{display:flex;align-items:center;gap:7px;text-align:left;padding:5px 7px;font-size:12px}.mapnav button[aria-pressed=true]{background:#32534a;border-color:#e7c888}.mapnav button b{color:var(--gold);font:650 10px ui-monospace,monospace}.mapchoice{font-size:12px!important;margin:9px 0!important;min-height:2em}
+.touch{display:none;position:absolute;inset:auto 14px 69px;pointer-events:none;align-items:end;justify-content:space-between}.touch button{min-height:40px;min-width:40px;padding:5px;font-size:16px;background:#152b2499}.dpad{display:grid;grid-template-columns:repeat(3,42px);gap:4px}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}.tright{display:grid;gap:4px}
+@media(pointer:coarse){.controls-touch{display:block}.keys,.hints{display:none}.touch{display:flex}}
+@media(max-width:650px){.top{inset:10px 9px auto}.brand svg{width:27px;height:27px}.brand{gap:5px}.brand strong{font-size:13px}.brand small{font-size:7px}.top-menu button{font-size:10px;padding:4px 6px;min-height:29px}.top-menu{gap:4px}.compass{top:55px;min-width:135px}.bottom{inset:auto 11px 8px}.where span{font-size:10px}.hints{font-size:9px}.panel{padding:17px}.mapgrid{grid-template-columns:minmax(130px,1fr) minmax(110px,.85fr);gap:9px}.mapviz{min-height:189px}.mapnav button{font-size:10px}.mapchoice{font-size:10px!important}.where .mono{font-size:8px}#map-panel{padding:13px}}
+.small a{color:#e4ca94}
+#fly-toggle{border-color:#d9c18caa;color:#fff0c8;white-space:nowrap}#fly-toggle[aria-pressed=true]{color:#dffaff;background:#20555ae8;border-color:#a2e0e1}
+.flight-meter{position:absolute;top:70px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap;padding:5px 9px;border:1px solid #c1e7e361;border-radius:5px;background:#142d30dc;color:#c1d9d9;font:11px ui-monospace,monospace;font-variant-numeric:tabular-nums}.flight-meter b{color:#b9f9ff;border-right:1px solid #86aaab77;padding-right:8px}.flight-meter output{color:#fff8df;font-size:13px;font-weight:750}.flight-meter[data-boost=true] b{color:#ffd393}
+@media(max-width:650px){.flight-meter{top:95px}.top-menu{justify-content:flex-end;flex-wrap:wrap}.top-menu button{white-space:nowrap}}
+@media(pointer:coarse){.top-menu #fly-toggle,.touch button{min-height:44px;min-width:44px}.tright button{font-size:13px;font-weight:650}.touch{bottom:83px}.dpad{grid-template-columns:repeat(3,44px)}#toast{bottom:234px;width:max-content;max-width:74vw}}
+@media(max-width:345px){.compass{top:105px}.flight-meter{top:138px}}
+html[data-touch=true]{--gutter:12px;--left:max(var(--gutter),env(safe-area-inset-left));--right:max(var(--gutter),env(safe-area-inset-right));--top:max(10px,env(safe-area-inset-top));--bottom:max(13px,env(safe-area-inset-bottom))}
+html[data-touch=true] body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+html[data-touch=true] #stage,html[data-touch=true] #hud{height:100dvh}
+html[data-touch=true] #stage,html[data-touch=true] #hud{-webkit-user-select:none;user-select:none}
+html[data-touch=true] .top{inset:var(--top) var(--right) auto var(--left);align-items:center;gap:8px}
+html[data-touch=true] .brand{flex:0 0 auto;gap:6px}
+html[data-touch=true] .brand strong{font-size:13px;letter-spacing:.015em}
+html[data-touch=true] .brand small{font-size:8px;letter-spacing:.06em}
+html[data-touch=true] .brand svg{width:25px;height:25px}
+html[data-touch=true] .top-menu{gap:4px;flex-wrap:wrap;justify-content:flex-end}
+html[data-touch=true] .top-menu button{height:44px;min-width:44px;padding:0 5px;font-size:11px}
+html[data-touch=true] #fly-toggle{padding:0 9px;color:#ffe8b3;background:#27352be8;font-weight:740}
+html[data-touch=true] #fly-toggle[aria-pressed=true]{color:#e1fbfc;background:#20555aee}
+html[data-touch=true] .compass{top:calc(var(--top) + 55px);width:132px}
+html[data-touch=true] .flight-meter{top:calc(var(--top) + 84px)}
+html[data-touch=true] .touch{display:flex;inset:auto var(--right) calc(var(--bottom) + 12px) var(--left);align-items:end;justify-content:space-between;gap:12px}
+html[data-touch=true] .touch button,html[data-touch=true] .stick{touch-action:none;-webkit-tap-highlight-color:transparent}
+html[data-touch=true] .bottom{inset:auto var(--right) calc(var(--bottom) + 144px) var(--left)}
+html[data-touch=true] .where{padding:0;max-width:100%}
+html[data-touch=true] .where .mono,html[data-touch=true] .where span,html[data-touch=true] .hints,html[data-touch=true] .keys{display:none}
+html[data-touch=true] .where strong{font-size:18px}
+html[data-touch=true] .controls-touch{display:block}
+html[data-touch=true] #toast{bottom:calc(var(--bottom) + 188px);max-width:78vw;width:max-content}
+html[data-touch=true] #modal-host{padding:var(--top) var(--right) var(--bottom) var(--left)}
+html[data-touch=true] .panel{max-height:calc(100dvh - var(--top) - var(--bottom));overscroll-behavior:contain}
+html[data-touch=true] #start,html[data-touch=true] #resume,html[data-touch=true] #map-close,html[data-touch=true] #teleport{min-height:44px}
+html[data-touch=true] .mapnav button{min-height:36px}
+.touch .tright{width:128px;grid-template-columns:repeat(2,60px);grid-auto-rows:52px;gap:6px}
+.touch .tright button{margin:0;padding:0 4px;height:52px;width:60px;background:#172d2ce6;box-shadow:0 3px 13px #07171368;font-size:13px;line-height:1.06;display:grid;place-content:center;gap:4px}
+.touch .tright button span{pointer-events:none;display:block;font-size:16px;line-height:.82;color:#bff8fa}
+.touch .tright button:active,.touch .tright button[data-held=true]{background:#326263f0;border-color:#c8fcf8}
+.touch #touch-up{grid-column:1;grid-row:1}.touch #touch-down{grid-column:1;grid-row:2}.touch #touch-boost{grid-column:2;grid-row:2}
+.touch #touch-boost span{color:#f7d591}
+.stick{position:relative;width:110px;aspect-ratio:1;border-radius:50%;flex:none;pointer-events:auto;background:#152a2aa6;border:1px solid #e2ffef5e;box-shadow:inset 0 0 0 13px #182d39a6,0 3px 16px #06171966;display:grid;place-items:center}
+.stick:after{content:"";position:absolute;inset:12px;border-radius:50%;border:1px dashed #c9f9db6f;pointer-events:none}
+.stick-cap{display:grid;place-items:center;position:relative;z-index:1;width:46px;height:46px;border-radius:50%;color:#dcf5e8;border:1px solid #d2f6df93;background:#365753;box-shadow:0 2px 6px #112b27a9;will-change:transform;pointer-events:none}
+.stick-cap svg{height:20px;width:20px}.stick[data-active=true] .stick-cap{background:#497a73;border-color:#e8fff5}
+.stick-label{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font-size:9px;letter-spacing:.13em;color:#d9f1df;pointer-events:none}
+.mobile-art{display:none}.site-load-error{display:block;color:#ffd997;font-size:12px}
+@media(max-width:370px){html[data-touch=true] .brand small{display:none}html[data-touch=true] .brand svg{display:none}html[data-touch=true] .top-menu button{font-size:10px;min-width:40px}}
+@media(max-height:500px) and (orientation:landscape){
+  html[data-touch=true] .compass{top:calc(var(--top) + 4px);width:122px}
+  html[data-touch=true] .flight-meter{top:calc(var(--top) + 47px)}
+  html[data-touch=true] .bottom{inset:auto 170px calc(var(--bottom) + 9px) 150px}
+  html[data-touch=true] #toast{bottom:calc(var(--bottom) + 44px);max-width:51vw}
+  html[data-touch=true] .touch{inset:auto var(--right) calc(var(--bottom) + 4px) var(--left)}
+  .stick{width:100px}.touch .tright{grid-auto-rows:46px}.touch .tright button{height:46px}
+  html[data-touch=true] .panel{padding:14px}.panel p{margin:6px 0}.panel .row{margin-top:7px}
+}
+</style>
+<meta name="theme-color" content="#142d30"><meta name="description" content="用摇杆漫游校园，起飞、悬停与高速冲刺。支持触屏和键鼠。">
+</head>
+<body>
+<div id="stage" aria-label="池州一中 3D 校园"></div>
+<div id="hud">
+  <div class="shade"></div>
+  <div class="top"><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14.7" stroke="currentColor"/><path d="M7 22h18M10 19.4v-7l6-3 6 3v7M14 19.4v-5.6M18 19.4v-5.6M8 13.3l8-4.1 8 4.1" stroke="currentColor" stroke-linecap="round"/></svg><div><strong>池州一中 · 漫游</strong><small>CHIZHOU / FREE FLIGHT</small></div></div><div class="top-menu"><button id="view" aria-label="切换人物视角">第三人称</button><button id="map-open">地图</button><button id="fly-toggle" type="button" aria-pressed="false" aria-keyshortcuts="F">起飞</button><button id="pause-open" aria-label="暂停并打开设置">暂停</button></div></div>
+  <div class="compass"><span id="heading">西 · 270°</span><div class="ticks"></div></div>
+  <div id="flight-meter" class="flight-meter" hidden aria-live="off"><b id="flight-mode">巡航</b><span><output id="flight-speed">0</output> km/h</span><span><output id="flight-height">0</output> m</span></div>
+  <div id="cross" hidden></div><div id="toast" role="status" hidden></div>
+  <div class="bottom"><div class="where"><p class="mono">校园漫游试玩 / EXTERIOR STUDY</p><strong id="where">升金湖路东门</strong><span id="objective">沿中轴步道进入校园</span></div><div class="hints"><kbd>WASD</kbd> 移动　<kbd>F</kbd> 起飞 / 降落　<kbd>Shift</kbd> 冲刺　<kbd>C</kbd> 视角　<kbd>M</kbd> 地图<br><span id="interact-hint">鼠标转向 · 方向键也可转向</span></div></div>
+  <div class="touch"><div id="move-stick" class="stick" data-active="false" role="group" aria-label="左侧移动摇杆"><div id="stick-cap" class="stick-cap"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m3 3 3 3-3 3m-3 3-3 3-3-3m-3-3-3-3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="stick-label">移动</span></div><div class="tright"><button type="button" data-hold="Space" id="touch-up"><span aria-hidden="true">↑</span><strong id="touch-up-label">跳跃</strong></button><button type="button" data-hold="KeyQ" id="touch-down" hidden><span aria-hidden="true">↓</span><strong>下降</strong></button><button type="button" data-hold="ShiftLeft" id="touch-boost"><span aria-hidden="true">ϟ</span><strong id="touch-boost-label">跑步</strong></button></div></div>
+</div>
+<div id="modal-host"><div class="backdrop"></div>
+  <section class="panel grain" id="start-panel" aria-labelledby="start-title">
+    <div class="eyebrow mono">CHIZHOU · FREE FLIGHT</div><h1 id="start-title">飞越池州一中</h1>
+    <p>从东门出发。沿原校园步道步行，或起飞到屋顶之上自由巡游。地面、墙体和连廊会阻挡角色。</p>
+    <div class="keys"><div><kbd>W A S D</kbd> 人物移动</div><div><kbd>鼠标</kbd> 转向</div><div><kbd>F</kbd> 起飞 / 降落</div><div><kbd>空格</kbd> 跳 / 上升 <kbd>Q</kbd> 下降</div><div><kbd>Shift</kbd> 跑 / 冲刺</div><div><kbd>C</kbd> 切视角 <kbd>M</kbd> 地图</div><div><kbd>R</kbd> 返回东门</div></div>
+    <p class="controls-touch small">左手推摇杆移动，右手在画面上拖动转向。点「起飞」，可同时推动摇杆与长按「加速」。</p>
+    <div class="row"><button id="start" class="button-primary" disabled>进入校园</button><span id="progress" class="small" role="status">正在载入角色与高分辨率材质…</span><button type="button" id="retry" hidden>重新加载</button></div>
+    <p class="small">校园按公开影像重建。<span id="quality-hint"></span></p>
+  </section>
+  <section class="panel grain" id="pause-panel" aria-labelledby="pause-title" hidden>
+    <div class="eyebrow mono">CHIZHOU · CAMPUS WALK</div><h2 id="pause-title">漫游暂停</h2>
+    <p>鼠标用于转向，按 Esc 可释放；也可以拖动场景或使用左右方向键转向。</p>
+    <div class="row"><button id="resume" class="button-primary">继续游览</button><button id="pause-map">打开地图</button><button id="home">返回东门</button></div>
+    <p class="small">建筑外观来自公开影像，遮挡处和部分绿化为推定；建筑内部不开放。砖墙、铺地、外墙等底图来自 <a href="https://polyhaven.com/license" target="_blank" rel="noopener noreferrer">Poly Haven（CC0）</a>，项目内经过调色；主要漫游材质最高 4096×4096。</p><p class="small">角色：<a href="https://poly.pizza/m/0D54W8yfrA" target="_blank" rel="noopener noreferrer">Astronaut / Quaternius</a>，<a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>。沿用原始网格和骨骼，集成步行、跑步、跳跃及飞行姿势混合。</p>
+  </section>
+  <section class="panel grain" id="map-panel" aria-labelledby="map-title" hidden>
+    <div class="eyebrow mono">WAYFINDING · 北向上</div><h2 id="map-title">校园漫游地图</h2>
+    <div class="mapgrid"><div class="mapviz" id="mapviz"><img id="map-image" alt="漫游场景生成的北向俯视地图"><span class="me" id="me"></span></div><div><div class="mapnav" id="mapnav"></div><p class="mapchoice" id="mapchoice"></p><div class="row"><button id="teleport" class="button-primary">从这里继续</button><button id="map-close">关闭</button></div></div></div>
+  </section>
+</div>
+<script id="tex-data" type="application/json"></script>
+<script id="layout-data" type="application/json"></script>
+<script id="glb-data" type="application/octet-stream"></script>
+<script id="avatar-data" type="application/octet-stream"></script>
+<script src="./boot.js" defer></script>
+</body>
+</html>
